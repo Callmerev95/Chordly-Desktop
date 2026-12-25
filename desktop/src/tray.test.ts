@@ -135,7 +135,7 @@ describe('tray', () => {
         artist: null,
         artworkUrl: null,
       }),
-    ).toBe('BitChord');
+    ).toBe('Chordly');
 
     expect(
       formatTrayTooltip({
@@ -153,7 +153,7 @@ describe('tray', () => {
         artist: 'Radiohead',
         artworkUrl: null,
       }),
-    ).toBe('Paranoid Android — Radiohead • BitChord');
+    ).toBe('Paranoid Android — Radiohead • Chordly');
   });
 
   it('builds fallback menu template cleanly', () => {

@@ -5,7 +5,7 @@ import {
   type Hello,
   type PairOffer,
   type SessionMessage,
-} from '@bitchord/shared/connect';
+} from '@chordly/shared/connect';
 import { agree, Channel, generateKeyPair, nonce, pairingCode, pairingKey, sessionKeys, transcript } from './crypto';
 
 /**

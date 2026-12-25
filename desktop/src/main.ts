@@ -5,7 +5,7 @@ import { app, BrowserWindow, ipcMain, net, protocol, session } from 'electron';
 import { existsSync, statSync } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { errorResponse, isBridgeRequest, type BridgeEvent, type BridgeRequest, type BridgeResponse, type Capability } from '@bitchord/shared/bridge';
+import { errorResponse, isBridgeRequest, type BridgeEvent, type BridgeRequest, type BridgeResponse, type Capability } from '@chordly/shared/bridge';
 import { handleAddonRequest, isAddonRequest, mediaScheme, serveAddonMedia } from './addons';
 import * as discord from '../../extension/lib/discord';
 import { createCookieWatcher, createDispatcher } from '../../extension/lib/dispatch';
@@ -315,7 +315,7 @@ function createMainWindow(): void {
     height: 820,
     minWidth: 760,
     minHeight: 560,
-    title: 'BitChord',
+    title: 'Chordly',
     show: false,
     backgroundColor: '#000000',
     autoHideMenuBar: true,

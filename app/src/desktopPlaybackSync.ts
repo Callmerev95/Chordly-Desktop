@@ -1,4 +1,4 @@
-import type { DetectedExtension } from '@bitchord/shared/bridge';
+import type { DetectedExtension } from '@chordly/shared/bridge';
 import { useEffect, useRef } from 'react';
 import {
   addToPlaylist,

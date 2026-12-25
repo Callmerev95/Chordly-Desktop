@@ -1,5 +1,5 @@
 import { session } from 'electron';
-import type { BridgeRequest } from '@bitchord/shared/bridge';
+import type { BridgeRequest } from '@chordly/shared/bridge';
 
 /**
  * Signing out in the desktop app. In a browser, "Disconnect" leaves the

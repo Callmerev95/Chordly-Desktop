@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import dgram from 'node:dgram';
 import os from 'node:os';
-import { CONNECT_SERVICE } from '@bitchord/shared/connect';
+import { CONNECT_SERVICE } from '@chordly/shared/connect';
 
 /**
  * Finding phones running BitChord on this computer's networks.

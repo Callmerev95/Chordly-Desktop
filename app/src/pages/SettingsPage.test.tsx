@@ -53,7 +53,7 @@ afterEach(() => {
 });
 
 describe('SettingsPage colophon', () => {
-  it('renders BitChord Desktop with its version in the footer, and hides it during search', () => {
+  it('renders Chordly Desktop with its version in the footer, and hides it during search', () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     act(() => {
       root.render(
@@ -67,7 +67,7 @@ describe('SettingsPage colophon', () => {
 
     const footer = host.querySelector('footer');
     expect(footer).not.toBeNull();
-    expect(footer!.textContent).toContain('BitChord Desktop v1.11.0');
+    expect(footer!.textContent).toContain('Chordly Desktop v1.11.0');
     expect(footer!.textContent).toContain('GitHub');
     expect(footer!.textContent).toContain('Developer');
     expect(footer!.textContent).toContain('Discord');

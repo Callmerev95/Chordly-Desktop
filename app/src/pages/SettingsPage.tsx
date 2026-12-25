@@ -174,10 +174,10 @@ export default function SettingsPage() {
                   className="cursor-pointer rounded-xs transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
                   title="What’s new in this version"
                 >
-                  BitChord Desktop v{appVersion}
+                  Chordly Desktop v{appVersion}
                 </button>
               ) : (
-                <span>BitChord Desktop</span>
+                <span>Chordly Desktop</span>
               )}
               {COLOPHON_LINKS.map((link) => (
                 <a

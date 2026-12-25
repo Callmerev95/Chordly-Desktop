@@ -1,9 +1,9 @@
-# BitChord desktop: Windows (NSIS installer), macOS (DMG, Apple silicon and
+# Chordly desktop: Windows (NSIS installer), macOS (DMG, Apple silicon and
 # Intel) and Linux (AppImage and .deb). Built in CI by
 # .github/workflows/desktop.yml, one runner per OS.
-appId: in.bitchord.desktop
-productName: BitChord
-copyright: Copyright © Kushagra Singh
+appId: com.callmerev95.chordly
+productName: Chordly
+copyright: Copyright © Chordly contributors
 directories:
   output: release
   buildResources: build
@@ -47,10 +47,10 @@ mac:
   gatekeeperAssess: false
 
 linux:
-  # The package name (@bitchord/desktop) can't name a file; Linux programs are lowercase.
-  executableName: bitchord
+  # The package name (@chordly/desktop) can't name a file; Linux programs are lowercase.
+  executableName: chordly
   category: AudioVideo;Audio;Player
-  maintainer: Kushagra Singh
+  maintainer: Chordly contributors
   synopsis: Music player for YouTube Music
   target:
     - target: AppImage

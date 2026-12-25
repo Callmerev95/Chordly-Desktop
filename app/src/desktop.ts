@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import type { ConnectEvent, ConnectSnapshot, SessionMessage } from '@bitchord/shared/connect';
+import type { ConnectEvent, ConnectSnapshot, SessionMessage } from '@chordly/shared/connect';
 import type { Track } from '@/data/music/types';
 import type { QueueSource } from '@/playback/queue/timeline';
 import { queryClient } from '@/lib/queryClient';

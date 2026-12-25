@@ -11,7 +11,7 @@ import {
   type DeviceForm,
   type SessionMessage,
   type State,
-} from '@bitchord/shared/connect';
+} from '@chordly/shared/connect';
 import { randomId } from './crypto';
 import { browse, gateways, networkSignature, type Found } from './discovery';
 import { greet, HandshakeError, Link, type Own } from './link';

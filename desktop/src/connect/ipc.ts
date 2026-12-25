@@ -1,5 +1,5 @@
 import { ipcMain, type BrowserWindow } from 'electron';
-import type { ConnectEvent, DeviceForm, SessionMessage } from '@bitchord/shared/connect';
+import type { ConnectEvent, DeviceForm, SessionMessage } from '@chordly/shared/connect';
 import { ConnectManager } from './manager';
 
 type FromPage = (event: { sender: Electron.WebContents; senderFrame?: Electron.WebFrameMain | null }) => boolean;

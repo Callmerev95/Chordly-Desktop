@@ -210,9 +210,9 @@ export function sameTrayState(a: TrayPlaybackState, b: TrayPlaybackState): boole
 }
 
 export function formatTrayTooltip(state: TrayPlaybackState): string {
-  if (!state.hasTrack || !state.title) return 'BitChord';
+  if (!state.hasTrack || !state.title) return 'Chordly';
   const summary = state.artist ? `${state.title} — ${state.artist}` : state.title;
-  return `${truncateText(summary, 96)} • BitChord`;
+  return `${truncateText(summary, 96)} • Chordly`;
 }
 
 export function computeTrayPopupBounds(

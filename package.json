@@ -1,6 +1,9 @@
 {
-  "name": "bitchord-web",
+  "name": "@chordly/desktop-workspace",
   "private": true,
+  "description": "Chordly Desktop workspace",
+  "author": "Chordly contributors",
+  "homepage": "https://github.com/Callmerev95/Chordly-Desktop",
   "type": "module",
   "packageManager": "pnpm@12.11.2",
   "engines": {
@@ -8,11 +11,11 @@
   },
   "scripts": {
     "start": "node desktop/scripts/dev.mjs",
-    "dev": "pnpm --filter @bitchord/app dev",
-    "dev:ext": "pnpm --filter @bitchord/extension dev",
-    "dev:ext:firefox": "pnpm --filter @bitchord/extension dev:firefox",
+    "dev": "pnpm --filter @chordly/app dev",
+    "dev:ext": "pnpm --filter @chordly/extension dev",
+    "dev:ext:firefox": "pnpm --filter @chordly/extension dev:firefox",
     "build": "pnpm -r build",
-    "build:site": "pnpm --filter @bitchord/extension package && pnpm --filter @bitchord/app build",
+    "build:site": "pnpm --filter @chordly/extension package && pnpm --filter @chordly/app build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "fixtures": "node scripts/capture-fixtures.mjs"

@@ -15,7 +15,7 @@ import {
   type Repeat,
   type SessionMessage,
   type State,
-} from '@bitchord/shared/connect';
+} from '@chordly/shared/connect';
 import { addonName, addonsEditor, duplicateOf, ensureAddonsLoaded, identifyAddon, useAddons } from '@/addons/store';
 import { applyRemoteLike, onLocalLike } from '@/data/music/queries';
 import type { LyricLine } from '@/lyrics/model';

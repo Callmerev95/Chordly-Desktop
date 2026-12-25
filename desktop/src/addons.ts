@@ -11,7 +11,7 @@ import {
   type BridgeErrorCode,
   type BridgeRequest,
   type BridgeResponse,
-} from '@bitchord/shared/bridge';
+} from '@chordly/shared/bridge';
 
 /**
  * Addons on the desktop app (AddonClient.kt and AddonAuth.kt on Android).
