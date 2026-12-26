@@ -26,7 +26,10 @@ declare const __DISCORD_PRESENCE__: boolean;
  *   timer in Chrome and Firefox; Chrome 116+ also counts socket traffic).
  */
 
-/** BitChord's own Discord application (DiscordApplication.kt). */
+/**
+ * Deferred T5: this is still the upstream application id. Buttons and external
+ * artwork need a Discord application owned by Chordly before it can be replaced.
+ */
 export const APPLICATION_ID = '1543679166967193620';
 const GATEWAY = 'wss://gateway.discord.gg/?v=9&encoding=json';
 const API = 'https://discord.com/api/v9';
@@ -201,7 +204,7 @@ export class Gateway {
       try {
         this.onMessage(JSON.parse(String(event.data)) as Payload);
       } catch (error) {
-        console.warn('BitChord: Discord gateway payload', error);
+        console.warn('Chordly: Discord gateway payload', error);
       }
     };
     socket.onclose = (event) => {
@@ -246,7 +249,7 @@ export class Gateway {
   }
 
   private drop(why: string): void {
-    console.info(`BitChord: Discord gateway dropped (${why})`);
+    console.info(`Chordly: Discord gateway dropped (${why})`);
     this.ready = false;
     this.socket?.close();
   }
@@ -511,7 +514,7 @@ export async function setPresence(track: DiscordNowPlaying | null, options: Disc
   await ensureGateway(held.token).sendActivity(presence);
 }
 
-/** Every BitChord page has gone: nobody is playing, so the card comes down with the socket. */
+/** Every Chordly page has gone: nobody is playing, so the card comes down with the socket. */
 export function allPagesClosed(): void {
   gateway?.clearActivity();
   idleTimer = setTimeout(closeGateway, 2_000);

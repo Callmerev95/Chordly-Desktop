@@ -8,30 +8,17 @@ import {
 } from '@chordly/shared/bridge';
 import * as discord from '../lib/discord';
 import { createCookieWatcher, createDispatcher } from '../lib/dispatch';
+import { createOriginGuard, originOf } from '../lib/originGuard';
 import { installRules } from '../lib/rules';
 
 declare const __SITE_ORIGINS__: string[];
 
-/** Exact origins (port included) allowed to talk to the extension: the site's, and the popup's. */
-const ALLOWED_ORIGINS = new Set(__SITE_ORIGINS__);
+/** The site's origins and the popup's. */
 const OWN_ORIGIN = new URL(browser.runtime.getURL('/')).origin;
+const allowed = createOriginGuard(__SITE_ORIGINS__, OWN_ORIGIN, browser.runtime.id);
 
 /** Grows as each phase lands its methods; Discord only in builds that include it. */
 const CAPABILITIES: Capability[] = ['yt', 'yt.auth', 'yt.stats', 'lyrics', 'spotify', ...(discord.AVAILABLE ? (['discord'] as const) : [])];
-
-function originOf(sender: Browser.runtime.MessageSender): string | null {
-  if (sender.origin) return sender.origin;
-  try {
-    return sender.url ? new URL(sender.url).origin : null;
-  } catch {
-    return null;
-  }
-}
-
-function allowed(sender: Browser.runtime.MessageSender): boolean {
-  const origin = originOf(sender);
-  return !!origin && (ALLOWED_ORIGINS.has(origin) || (origin === OWN_ORIGIN && sender.id === browser.runtime.id));
-}
 
 const handle = createDispatcher({
   version: browser.runtime.getManifest().version,
@@ -100,7 +87,7 @@ export default defineBackground(() => {
   // Dynamic rules persist, but are rewritten on every install and startup so
   // an update that changes them never leaves stale ones behind.
   const refreshRules = () =>
-    installRules(__SITE_ORIGINS__).catch((error: unknown) => console.error('BitChord: installing rules failed', error));
+    installRules(__SITE_ORIGINS__).catch((error: unknown) => console.error('Chordly: installing rules failed', error));
   browser.runtime.onInstalled.addListener(refreshRules);
   browser.runtime.onStartup.addListener(refreshRules);
 

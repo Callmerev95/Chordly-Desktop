@@ -165,7 +165,7 @@ export function createCookieWatcher(broadcast: (event: BridgeEvent) => void): (c
         spotify
           .authState()
           .then((data) => broadcast({ event: 'spotify.authState', data }))
-          .catch((error: unknown) => console.warn('BitChord: reading the Spotify session failed', error));
+          .catch((error: unknown) => console.warn('Chordly: reading the Spotify session failed', error));
       }, 1000);
       return;
     }
@@ -175,7 +175,7 @@ export function createCookieWatcher(broadcast: (event: BridgeEvent) => void): (c
     cookieTimer = setTimeout(() => {
       authState(true)
         .then((data) => broadcast({ event: 'yt.authState', data }))
-        .catch((error: unknown) => console.warn('BitChord: reading the YouTube session failed', error));
+        .catch((error: unknown) => console.warn('Chordly: reading the YouTube session failed', error));
     }, 1000);
   };
 }
