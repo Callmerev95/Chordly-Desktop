@@ -2,6 +2,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConnectDevice, ConnectEvent, ConnectSnapshot } from '@chordly/shared/connect';
 
+vi.mock('@chordly/shared/connect', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@chordly/shared/connect')>()),
+  CONNECT_DESKTOP_ENABLED: true,
+}));
+
 const sentMessages: { id: string; message: unknown }[] = [];
 let eventListener: ((event: ConnectEvent) => void) | null = null;
 let mockSnapshot: ConnectSnapshot;

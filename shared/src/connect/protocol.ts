@@ -12,6 +12,8 @@ export const CONNECT_VERSION = 1;
 export const CONNECT_SERVICE = '_bitchord._tcp';
 export const CONNECT_DEFAULT_PORT = 47231;
 export const CONNECT_PATH = '/connect';
+/** Desktop Connect is hidden until Android Chordly supports it. Keep protocol code intact; flip to true to re-enable. */
+export const CONNECT_DESKTOP_ENABLED = false;
 export const QUEUE_AHEAD = 150;
 export const QUEUE_BEHIND = 20;
 

@@ -1,6 +1,7 @@
 import { Laptop, Monitor, Plus, Smartphone, Wifi } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { ConnectAddon, ConnectDevice } from '@chordly/shared/connect';
+import { CONNECT_DESKTOP_ENABLED, type ConnectAddon, type ConnectDevice } from '@chordly/shared/connect';
+import { Navigate } from 'react-router';
 import { ensureAddonsLoaded, useAddons } from '@/addons/store';
 import { PageHeader } from '@/components/PageHeader';
 import { forgetDevice, hasAddon, installAddon, pairWith, rescan, setConnect, useConnect } from '@/connect/session';
@@ -13,6 +14,11 @@ import { settingsUi } from './settingsStyles';
  * them, the phones paired with it, and each one's addons, to add here.
  */
 export default function ConnectSettingsPage() {
+  if (!CONNECT_DESKTOP_ENABLED) return <Navigate to="/settings" replace />;
+  return <ConnectSettingsContent />;
+}
+
+function ConnectSettingsContent() {
   const snapshot = useConnect((s) => s.snapshot);
   const [name, setName] = useState<string | null>(null);
   useEffect(() => void rescan(), []);

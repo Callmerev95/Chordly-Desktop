@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { ChevronRight, Download, Laptop, Monitor, Palette, PlayCircle, Puzzle, Search, User, Users, Video, X } from 'lucide-react';
+import { CONNECT_DESKTOP_ENABLED } from '@chordly/shared/connect';
 import { ensureAddonsLoaded, useAddons } from '@/addons/store';
 import { config } from '@/config';
 import { desktop } from '@/desktop';
@@ -82,7 +83,7 @@ export default function SettingsPage() {
     desktopMatch ||
     playbackMatch ||
     ['Downloads', 'Content Preference', 'Appearance'].some((title) => match(title));
-  const connectMatch = config.desktop && match('Connect to Phone');
+  const connectMatch = CONNECT_DESKTOP_ENABLED && config.desktop && match('Connect to Phone');
   const anyMatch = accountMatch || listenTogetherMatch || connectMatch || generalMatch;
 
   return (

@@ -1,11 +1,12 @@
 import { ipcMain, type BrowserWindow } from 'electron';
-import type { ConnectEvent, DeviceForm, SessionMessage } from '@chordly/shared/connect';
+import { CONNECT_DESKTOP_ENABLED, type ConnectEvent, type DeviceForm, type SessionMessage } from '@chordly/shared/connect';
 import { ConnectManager } from './manager';
 
 type FromPage = (event: { sender: Electron.WebContents; senderFrame?: Electron.WebFrameMain | null }) => boolean;
 
 /** The page's door to BitChord Connect (preload.ts's `bitchordDesktop.connect`). */
-export function serveConnect(window: () => BrowserWindow | null, fromPage: FromPage): ConnectManager {
+export function serveConnect(window: () => BrowserWindow | null, fromPage: FromPage): ConnectManager | null {
+  if (!CONNECT_DESKTOP_ENABLED) return null;
   const manager = new ConnectManager((event: ConnectEvent) => {
     const contents = window()?.webContents;
     if (contents && !contents.isDestroyed()) contents.send('bitchord-connect:event', event);

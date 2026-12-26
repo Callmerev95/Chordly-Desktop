@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import {
+  CONNECT_DESKTOP_ENABLED,
   isPortable,
   QUEUE_AHEAD,
   QUEUE_BEHIND,
@@ -55,7 +56,9 @@ interface ConnectState {
 
 export const useConnect = create<ConnectState>()(() => ({ snapshot: null, remote: null }));
 
-export const connectAvailable = () => !!desktop?.connect;
+export const connectAvailable = () => !!connectApi();
+
+const connectApi = () => (CONNECT_DESKTOP_ENABLED ? desktop?.connect : undefined);
 
 const PHONE_SOURCE = (name: string): QueueSource => ({ title: `From ${name}`, type: 'other' });
 
@@ -140,7 +143,7 @@ export function positionMsOf(device: ConnectDevice | null): number {
 }
 
 function send(id: string, message: SessionMessage) {
-  return desktop?.connect?.send(id, message) ?? Promise.resolve(false);
+  return connectApi()?.send(id, message) ?? Promise.resolve(false);
 }
 
 const connected = () => useConnect.getState().snapshot?.devices.filter((d) => d.connected) ?? [];
@@ -594,7 +597,7 @@ function askPhoneForLyrics(track: LyricsTrack): Promise<LyricsResult | null | un
 }
 
 export function startConnect(): () => void {
-  const api = desktop?.connect;
+  const api = connectApi();
   if (!api) return () => {};
   void api.snapshot().then((snapshot) => {
     if (!snapshot) return;
@@ -698,8 +701,8 @@ export function startConnect(): () => void {
 }
 
 export const setConnect = (change: { enabled?: boolean; name?: string | null; form?: 'laptop' | 'desktop' }) =>
-  desktop?.connect?.set(change).then((snapshot) => snapshot && useConnect.setState({ snapshot }));
-export const pairWith = (id: string) => desktop?.connect?.pair(id);
-export const cancelPairing = () => desktop?.connect?.cancelPairing();
-export const forgetDevice = (id: string) => desktop?.connect?.forget(id);
-export const rescan = () => desktop?.connect?.rescan();
+  connectApi()?.set(change).then((snapshot) => snapshot && useConnect.setState({ snapshot }));
+export const pairWith = (id: string) => connectApi()?.pair(id);
+export const cancelPairing = () => connectApi()?.cancelPairing();
+export const forgetDevice = (id: string) => connectApi()?.forget(id);
+export const rescan = () => connectApi()?.rescan();

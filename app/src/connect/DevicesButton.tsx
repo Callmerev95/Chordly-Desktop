@@ -1,7 +1,7 @@
 import { Check, Laptop, Loader2, MonitorSmartphone, Settings, Smartphone, Tablet } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
-import type { ConnectDevice } from '@chordly/shared/connect';
+import { CONNECT_DESKTOP_ENABLED, type ConnectDevice } from '@chordly/shared/connect';
 import { Menu } from '@/components/Menu';
 import { cancelPairing, pairWith, rescan, takeBack, transferTo, useConnect } from './session';
 
@@ -12,6 +12,11 @@ import { cancelPairing, pairWith, rescan, takeBack, transferTo, useConnect } fro
  * shows here until the phone accepts.
  */
 export function DevicesButton({ className }: { className: string }) {
+  if (!CONNECT_DESKTOP_ENABLED) return null;
+  return <DevicesButtonContent className={className} />;
+}
+
+function DevicesButtonContent({ className }: { className: string }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const ref = useRef<HTMLButtonElement>(null);
   const remote = useConnect((s) => s.remote);

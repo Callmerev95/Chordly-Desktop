@@ -4,6 +4,7 @@ import os from 'node:os';
 import { dirname, join } from 'node:path';
 import {
   CONNECT_DEFAULT_PORT,
+  CONNECT_DESKTOP_ENABLED,
   type ConnectDevice,
   type ConnectEvent,
   type ConnectPairing,
@@ -89,12 +90,14 @@ export class ConnectManager {
   // ---- Lifecycle ---------------------------------------------------------------------
 
   start() {
+    if (!CONNECT_DESKTOP_ENABLED) return;
     this.load();
     powerMonitor.on('resume', () => this.scanSoon());
     if (this.enabled) this.run();
   }
 
   private run() {
+    if (!CONNECT_DESKTOP_ENABLED) return;
     this.lastNetwork = networkSignature();
     this.scanSoon();
     this.scanTimer ??= setInterval(() => {
@@ -149,6 +152,7 @@ export class ConnectManager {
   }
 
   set(change: { enabled?: boolean; name?: string | null; form?: DeviceForm }) {
+    if (!CONNECT_DESKTOP_ENABLED) return;
     if (change.name !== undefined) {
       const name = change.name?.trim().slice(0, 60) || undefined;
       this.save({ name });
@@ -241,7 +245,7 @@ export class ConnectManager {
   // ---- Finding and dialling --------------------------------------------------------------
 
   private scanSoon() {
-    if (!this.enabled || this.scanning) return;
+    if (!CONNECT_DESKTOP_ENABLED || !this.enabled || this.scanning) return;
     this.scanning = this.scan().finally(() => {
       this.scanning = null;
     });

@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
+import { CONNECT_DESKTOP_ENABLED } from '@chordly/shared/connect';
 import { matchPath } from 'react-router';
 import { prefetchPageData } from '@/data/music/queries';
 import {
@@ -45,7 +46,9 @@ export const pages: PageRoute[] = [
   { path: '/settings/addons', load: () => import('@/pages/AddonsPage'), skeleton: <PlainSkeleton /> },
   { path: '/settings/discord', load: () => import('@/pages/DiscordSettingsPage'), skeleton: <PlainSkeleton /> },
   { path: '/settings/scrobbling', load: () => import('@/pages/ScrobblingSettingsPage'), skeleton: <PlainSkeleton /> },
-  { path: '/settings/connect', load: () => import('@/pages/ConnectSettingsPage'), skeleton: <PlainSkeleton /> },
+  ...(CONNECT_DESKTOP_ENABLED
+    ? [{ path: '/settings/connect', load: () => import('@/pages/ConnectSettingsPage'), skeleton: <PlainSkeleton /> }]
+    : []),
   { path: '/settings/listen-together', load: () => import('@/pages/ListenTogetherPage'), skeleton: <PlainSkeleton /> },
   { path: '/invite/:code', load: () => import('@/pages/ListenTogetherPage'), skeleton: <PlainSkeleton /> },
   { path: '/extension', load: () => import('@/pages/ExtensionPage'), skeleton: <PlainSkeleton /> },

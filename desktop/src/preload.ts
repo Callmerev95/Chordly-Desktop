@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import { CONNECT_DESKTOP_ENABLED } from '@chordly/shared/connect';
 import {
   BRIDGE_CHANNEL,
   errorResponse,
@@ -138,20 +139,24 @@ contextBridge.exposeInMainWorld('bitchordDesktop', {
       error?: string;
     }) => ipcRenderer.send('bitchord-playback:tray-rpc-result', result),
   },
-  connect: {
-    snapshot: () => ipcRenderer.invoke('bitchord-connect:snapshot'),
-    set: (change: unknown) => ipcRenderer.invoke('bitchord-connect:set', change),
-    pair: (id: string) => ipcRenderer.invoke('bitchord-connect:pair', id),
-    cancelPairing: () => ipcRenderer.invoke('bitchord-connect:cancel-pairing'),
-    forget: (id: string) => ipcRenderer.invoke('bitchord-connect:forget', id),
-    rescan: () => ipcRenderer.invoke('bitchord-connect:rescan'),
-    send: (id: string, message: unknown) => ipcRenderer.invoke('bitchord-connect:send', id, message),
-    onEvent: (callback: (event: unknown) => void) => {
-      const handler = (_event: unknown, value: unknown) => callback(value);
-      ipcRenderer.on('bitchord-connect:event', handler);
-      return () => ipcRenderer.removeListener('bitchord-connect:event', handler);
-    },
-  },
+  ...(CONNECT_DESKTOP_ENABLED
+    ? {
+        connect: {
+          snapshot: () => ipcRenderer.invoke('bitchord-connect:snapshot'),
+          set: (change: unknown) => ipcRenderer.invoke('bitchord-connect:set', change),
+          pair: (id: string) => ipcRenderer.invoke('bitchord-connect:pair', id),
+          cancelPairing: () => ipcRenderer.invoke('bitchord-connect:cancel-pairing'),
+          forget: (id: string) => ipcRenderer.invoke('bitchord-connect:forget', id),
+          rescan: () => ipcRenderer.invoke('bitchord-connect:rescan'),
+          send: (id: string, message: unknown) => ipcRenderer.invoke('bitchord-connect:send', id, message),
+          onEvent: (callback: (event: unknown) => void) => {
+            const handler = (_event: unknown, value: unknown) => callback(value);
+            ipcRenderer.on('bitchord-connect:event', handler);
+            return () => ipcRenderer.removeListener('bitchord-connect:event', handler);
+          },
+        },
+      }
+    : {}),
   models: {
     snapshot: () => ipcRenderer.invoke('bitchord-models:snapshot'),
     download: (files: string[]) => ipcRenderer.invoke('bitchord-models:download', files),

@@ -5,17 +5,29 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { mockOpenExternal, mockDesktop } = vi.hoisted(() => {
+const { mockOpenExternal, mockDesktop, mockUseConnect } = vi.hoisted(() => {
   const openExternal = vi.fn();
   const desktop = {
     platform: 'win32',
     openExternal: (...args: unknown[]) => openExternal(...args),
   };
-  return { mockOpenExternal: openExternal, mockDesktop: desktop };
+  const useConnect = vi.fn(
+    (selector: (s: { snapshot: { enabled: boolean; devices: unknown[] }; remote: null }) => unknown) =>
+      selector({ snapshot: { enabled: true, devices: [] }, remote: null }),
+  );
+  return { mockOpenExternal: openExternal, mockDesktop: desktop, mockUseConnect: useConnect };
 });
 
 vi.mock('@/desktop', () => ({
   desktop: mockDesktop,
+}));
+
+vi.mock('@/config', () => ({
+  config: { desktop: true },
+}));
+
+vi.mock('@/connect/session', () => ({
+  useConnect: mockUseConnect,
 }));
 
 vi.mock('@/shell/softwareUpdate', () => ({
@@ -44,6 +56,7 @@ beforeEach(() => {
   document.body.append(host);
   root = createRoot(host);
   mockOpenExternal.mockClear();
+  mockUseConnect.mockClear();
 });
 
 afterEach(() => {
@@ -86,5 +99,31 @@ describe('SettingsPage colophon', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     expect(host.querySelector('footer')).toBeNull();
+  });
+
+  it('does not show or match Connect to Phone when desktop Connect is disabled', () => {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <MemoryRouter>
+            <SettingsPage />
+          </MemoryRouter>
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(host.textContent).not.toContain('Connect to Phone');
+    expect(host.querySelector('a[href="/settings/connect"]')).toBeNull();
+    expect(mockUseConnect).not.toHaveBeenCalled();
+
+    const input = host.querySelector('input[aria-label="Search settings"]') as HTMLInputElement;
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+      setter.call(input, 'connect');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(host.textContent).toContain('No settings match');
+    expect(host.textContent).not.toContain('Connect to Phone');
   });
 });

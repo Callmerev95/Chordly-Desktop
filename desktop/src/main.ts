@@ -5,6 +5,7 @@ import { app, BrowserWindow, ipcMain, net, protocol, session } from 'electron';
 import { existsSync, statSync } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { CONNECT_DESKTOP_ENABLED } from '@chordly/shared/connect';
 import { errorResponse, isBridgeRequest, type BridgeEvent, type BridgeRequest, type BridgeResponse, type Capability } from '@chordly/shared/bridge';
 import { handleAddonRequest, isAddonRequest, mediaScheme, serveAddonMedia } from './addons';
 import * as discord from '../../extension/lib/discord';
@@ -448,7 +449,7 @@ app.whenReady().then(async () => {
   serveBridge();
   await serveDesktopSettings();
   // BitChord Connect: phones running BitChord on this network (connect/manager.ts).
-  serveConnect(() => mainWindow, fromPage);
+  if (CONNECT_DESKTOP_ENABLED) serveConnect(() => mainWindow, fromPage);
   // Software updates from Callmerev95/Chordly-Desktop's releases (updates.ts).
   serveUpdates(() => mainWindow, fromPage);
   // Automix's and Karaoke's models, from the BitChord (Android) release on first use (models.ts).
