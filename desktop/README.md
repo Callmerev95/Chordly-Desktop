@@ -53,7 +53,18 @@ This writes the installer for the current OS to `release/`. CI (`.github/workflo
 - **macOS**: DMG (Apple silicon and Intel), ad-hoc signed
 - **Linux**: AppImage and .deb (x64)
 
-A push to `main` or a pull request builds all three and keeps the installers as run artifacts. *Run workflow* does the same on any branch and adds `SHA256SUMS` and build provenance attestations. When a GitHub release is published, the workflow builds with the version from the tag (`v1.10` becomes `1.10.0`), signs where the signing secrets exist, and attaches the installers and `SHA256SUMS` to that release. A release build needs the repository secrets `VITE_PARTY_SERVER_URL`, `BITCHORD_ADDON_AUTH_URL`, `LASTFM_API_KEY` and `LASTFM_SECRET`.
+A push to `main` or a pull request builds all three and keeps the installers as run artifacts. *Run workflow* does the same on any branch, adds `Chordly-Models` (the `model_<file>` assets downloaded on first use), `SHA256SUMS` and build provenance attestations. Optional input `version` sets the desktop version for a draft-release candidate. *Run workflow* never creates, publishes or uploads to a GitHub release.
+
+When a GitHub release is published, the workflow builds with the version from the tag (`v1.10` becomes `1.10.0`), signs where the signing secrets exist, and attaches the installers, model assets and `SHA256SUMS` to that release. A release build needs the repository secrets `VITE_PARTY_SERVER_URL`, `BITCHORD_ADDON_AUTH_URL`, `LASTFM_API_KEY` and `LASTFM_SECRET`; it fails before building when any are missing. The installers do not bundle the models; `desktop/src/models.ts` fetches the release's `model_<file>` assets and checks their size and SHA-256 against `desktop/model-assets.json`.
+
+### Draft release
+
+1. Create a draft GitHub release with the final tag (for example `v1.9.8`) and notes, but do not attach workflow artifacts to it.
+2. Run the **Desktop** workflow manually on the release commit with input `version` set to the same version (for example `1.9.8`). This builds unsigned installers, model assets, `SHA256SUMS` and attestations as run artifacts only.
+3. Download the run artifacts and verify them with `sha256sum -c SHA256SUMS --ignore-missing` and `gh attestation verify <file> -R Callmerev95/Chordly-Desktop`. Confirm the expected Chordly installer names, `model_beat_this_final0_q8.onnx`, `model_vocals_umxhq_int8.onnx` and `SHA256SUMS`.
+4. Publish the release manually when ready. Only that human publish action triggers the signed release build, which attaches the official installers, models and `SHA256SUMS`. Existing assets are never replaced; delete an unwanted asset from the release before publishing.
+
+Manual runs and pull requests are unsigned. macOS uses the ad-hoc signature unless all Developer ID/notarization secrets are set; Windows is unsigned unless SignPath is configured; Linux has no OS signing. The release workflow never publishes a release by itself.
 
 The icon is `build/icon.png`, rendered from `app/public/favicon.svg` by `corepack pnpm --dir desktop icon`.
 
@@ -86,7 +97,7 @@ The release build then sends the installer to SignPath, waits for the signed cop
 
 ### Checksums and attestations
 
-Every release, and every *Run workflow*, gets `SHA256SUMS` and a GitHub build provenance attestation for each installer, which ties the file to this repository, the workflow and the commit it was built from. No setup is needed. To check a download:
+Every release, and every *Run workflow*, gets `SHA256SUMS` and a GitHub build provenance attestation for each installer, each `model_<file>` asset, and `SHA256SUMS`, which ties the files to this repository, the workflow and the commit they were built from. No setup is needed. To check a download:
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing

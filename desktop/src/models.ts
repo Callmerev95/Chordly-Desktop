@@ -5,6 +5,8 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync
 import { rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
+import { MODEL_SCHEME, MODELS, modelAssetName, type ModelFile } from './modelFiles';
+export { MODEL_SCHEME, MODELS, type ModelFile } from './modelFiles';
 
 /**
  * Automix's two ONNX models (Beat This! and the open-unmix vocal mask, which Karaoke's cut
@@ -18,23 +20,9 @@ import { Readable } from 'node:stream';
  * bitchord-model://local/<file>.
  */
 
-export const MODEL_SCHEME = 'bitchord-model';
-
-export interface ModelFile {
-  file: string;
-  bytes: number;
-  sha256: string;
-}
-
-/** The same files, sizes and hashes as the phone's (AutomixModels.BEAT, VOCALS). */
-export const MODELS: ModelFile[] = [
-  { file: 'beat_this_final0_q8.onnx', bytes: 23_138_816, sha256: '7801f9c1adfd5ff193f37ececa3320bf1fda1ddee2bf7de341cea4c25ffd0acd' },
-  { file: 'vocals_umxhq_int8.onnx', bytes: 9_054_206, sha256: 'a2be987b55a29bc149d3a6ae99b08175d81f85ee292a8ea21f96c3a473bc94cb' },
-];
-
 /** Chordly-Desktop releases attach each model as `model_<file>`. */
 const SOURCES = [
-  'https://github.com/Callmerev95/Chordly-Desktop/releases/latest/download/model_',
+  'https://github.com/Callmerev95/Chordly-Desktop/releases/latest/download/',
 ];
 
 const PROGRESS_INTERVAL_MS = 250;
@@ -87,7 +75,7 @@ async function fetchOne(model: ModelFile, onBytes: (n: number) => void): Promise
     const out = createWriteStream(partial);
     let written = 0;
     try {
-      const response = await net.fetch(`${source}${model.file}`, { cache: 'no-store' });
+      const response = await net.fetch(`${source}${modelAssetName(model.file)}`, { cache: 'no-store' });
       if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
       const hash = createHash('sha256');
       const reader = response.body.getReader();

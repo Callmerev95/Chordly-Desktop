@@ -39,9 +39,8 @@ jobs:
       - name: Test
         run: pnpm test
 
-      # This build is never shipped, so it only needs a party server value to get
-      # past vite.config.ts; release builds use the real one (Desktop workflow).
+      # Public Chordly party endpoint; release builds use the Desktop workflow.
       - name: Build
         run: pnpm build
         env:
-          VITE_PARTY_SERVER_URL: https://party.example.com
+          VITE_PARTY_SERVER_URL: https://chordly-party.thevibehosting.com
