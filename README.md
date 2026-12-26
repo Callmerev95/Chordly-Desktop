@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Logo.png" alt="Chordly" width="240" />
+<img src="Logo.png" alt="Chordly: music, lyrics, and you" width="100%" />
 
 # Chordly Desktop
 

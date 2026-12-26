@@ -7,7 +7,7 @@
 - Scope selesai: teks UI, settings, About/footer, tray, dialog, extension UI, aset non-build, README, `desktop/README.md`, `fixtures/README.md`, dan `docs/*.md`.
 - `LICENSE` tidak diubah. Provenance ADR dan atribusi pihak ketiga tetap dipertahankan.
 - Identitas build T1 tidak diubah: `@chordly/*`, desktop `1.9.8`, `appId` `com.callmerev95.chordly`, `productName` `Chordly`, manifest extension `Chordly`.
-- `app/public/favicon.svg`, `desktop/build/*`, dan `extension/public/icon/*` tidak diubah.
+- `app/public/favicon.svg`, `desktop/build/*`, dan `extension/public/icon/*` tidak diubah di commit T2; aset build diselaraskan dengan ikon resmi Chordly app pada follow-up `chore: align brand assets with Chordly app`.
 
 ## Perubahan utama T2
 
