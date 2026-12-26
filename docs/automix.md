@@ -130,7 +130,7 @@ the fallback.
   convolutions and finds no beats.
 - **Not in the installer:** the desktop build leaves `public/models/` out
   (`desktop/scripts/build.mjs`). As on the phone, the models are fetched from
-  the BitChord (Android) release's `model_<file>` assets the first time
+  the Android app release's `model_<file>` assets the first time
   Automix or Karaoke is switched on, or from Settings → Playback, checked
   against their size and SHA-256, and kept in the app's user-data folder
   (`desktop/src/models.ts`). In a browser they are the site's own files.

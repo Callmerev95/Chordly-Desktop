@@ -80,8 +80,8 @@ function LastfmSection() {
       {!lastfm.connected && lastfm.available && (
         <p className={settingsUi.footer}>
           {lastfm.signingIn
-            ? 'Last.fm is open in your browser. Allow access there and BitChord connects by itself.'
-            : 'Connect opens last.fm in your browser, where you allow BitChord to scrobble to your account.'}
+            ? 'Last.fm is open in your browser. Allow access there and Chordly connects by itself.'
+            : 'Connect opens last.fm in your browser, where you allow Chordly to scrobble to your account.'}
         </p>
       )}
     </>
@@ -314,7 +314,7 @@ export default function ScrobblingSettingsPage() {
       <PageHeader title="Scrobbling" back fallback="/settings/account" />
       <div className={settingsUi.body}>
         {!scrobblingAvailable ? (
-          <p className={settingsUi.footer}>Scrobbling is in the BitChord desktop app and the phone app.</p>
+          <p className={settingsUi.footer}>Scrobbling is in the Chordly desktop app and the phone app.</p>
         ) : !loaded ? null : (
           <>
             <LastfmSection />

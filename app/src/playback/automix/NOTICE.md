@@ -3,7 +3,7 @@
 The DJ engine in this folder is ported from **AutoMix**
 (https://github.com/heydavidf/automix), Copyright (C) 2026 David Finnegan,
 licensed under the GNU Affero General Public License v3.0 (`./LICENSE`).
-BitChord is GPL-3.0; GPLv3 §13 permits combining it with AGPLv3 code, and the
+Chordly is GPL-3.0; GPLv3 §13 permits combining it with AGPLv3 code, and the
 files here stay under the AGPL. Because the web player is served over a
 network, its users are offered the source (the repository is public).
 
@@ -15,7 +15,7 @@ Universitat Pompeu Fabra) and **idb** (ISC, Jake Archibald).
 `analysis/energy.ts`, `analysis/camelot.ts`, `analysis/testtones.ts`,
 `analysis/essentia.d.ts`, `engine/timeline.ts` and `engine/selector.ts` are
 AutoMix's files with only this attribution header added (plus `!` where
-BitChord's `noUncheckedIndexedAccess` needs one). `engine/eq.ts` is too, but
+Chordly's `noUncheckedIndexedAccess` needs one). `engine/eq.ts` is too, but
 its `param()` is public, for the style interpreter.
 
 ## What changed in the analysis, and why
@@ -50,7 +50,7 @@ almost never usable, so nearly every mix took its plain-crossfade fallback:
 ## What is adapted to the player, and why
 
 AutoMix plays whole decoded files through `signalsmith-stretch` worklets.
-BitChord streams YouTube through Shaka into two `<audio>` decks, which the
+Chordly streams YouTube through Shaka into two `<audio>` decks, which the
 lyrics, video, Listen Together and Media Session code all read. So:
 
 - `engine/deck.ts` keeps AutoMix's Deck interface (Timeline mirror,
@@ -62,7 +62,7 @@ lyrics, video, Listen Together and Media Session code all read. So:
 - `analysis/analyzer.ts` downloads the track's own audio from YouTube
   (`fetchAudio.ts`, the direct URL Shaka plays) instead of reading a local
   file.
-- `engine/autodj.ts` follows BitChord's queue for the next track and hands
+- `engine/autodj.ts` follows Chordly's queue for the next track and hands
   over at the blend's midpoint, as the phone does. Only the playing and the
   next song are analysed; until both are, nothing is planned or drawn, and
   if they aren't ready in time the song crossfades into its end. Two songs
@@ -74,9 +74,9 @@ lyrics, video, Listen Together and Media Session code all read. So:
   planner for a plan and puts it on the decks. The outgoing deck is never
   rate-nudged; the incoming one follows its actual position.
 
-## The planner (BitChord)
+## The planner (Chordly)
 
-AutoMix scheduled one kind of blend. BitChord plans each mix in three steps,
+AutoMix scheduled one kind of blend. Chordly plans each mix in three steps,
 all pure and tested (`engine/planner.test.ts`):
 
 - **`engine/planner.ts`** reads the pair from both analyses: whether the

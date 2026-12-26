@@ -68,7 +68,7 @@ describe('ListenBrainz', () => {
       duration_ms: 200_000,
       start_ms: 1_700_000_000_123,
       end_ms: 1_700_000_200_456,
-      submission_client: 'BitChord',
+      submission_client: 'Chordly',
     });
   });
 });

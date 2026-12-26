@@ -3,9 +3,6 @@ import { Dialog, DialogButton } from '@/components/Dialog';
 import { desktop } from '@/desktop';
 import { ReleaseNotes } from './ReleaseNotes';
 
-/** Shown when the release notes carry no image of their own. */
-const FALLBACK_BANNER = 'https://raw.githubusercontent.com/kushagrasinghx/BitChord/main/Banner.png';
-
 /** Every image a body embeds: a Markdown image or an HTML `<img>`. */
 const IMAGES = /!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>/gi;
 const MARKDOWN_SRC = /^!\[[^\]]*\]\(\s*<?(https?:\/\/[^)\s>]+)/i;
@@ -35,7 +32,7 @@ interface VersionNotes {
  * "What's new" for the running version, opened from its number in Settings'
  * footer: the GitHub release notes for this exact version, read by the
  * desktop's main process (desktop/src/updates.ts), under the release's own
- * banner image (or BitChord's when the notes have none).
+ * banner image, when the notes have one.
  */
 export function VersionNotesDialog({ version, onClose }: { version: string; onClose: () => void }) {
   const [state, setState] = useState<{ loading: boolean; notes: VersionNotes | null }>({ loading: true, notes: null });
@@ -54,13 +51,8 @@ export function VersionNotesDialog({ version, onClose }: { version: string; onCl
   }, []);
 
   const embedded = state.notes?.notes ? firstImage(state.notes.notes) : null;
-  // The release's own banner, then the fallback if it has none (or fails to load).
-  const banner =
-    embedded && !failedBanners.has(embedded.url)
-      ? embedded.url
-      : !failedBanners.has(FALLBACK_BANNER)
-        ? FALLBACK_BANNER
-        : null;
+  // The release's own banner, if it has one and it loaded.
+  const banner = embedded && !failedBanners.has(embedded.url) ? embedded.url : null;
 
   const openRelease = () => {
     const url = state.notes?.releaseUrl;
@@ -70,7 +62,7 @@ export function VersionNotesDialog({ version, onClose }: { version: string; onCl
 
   return (
     <Dialog
-      title={`BitChord ${version}`}
+      title={`Chordly ${version}`}
       description={
         state.loading
           ? 'Looking up what changed in this version…'

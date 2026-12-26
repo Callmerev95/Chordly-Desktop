@@ -276,7 +276,7 @@ function fromPage(event: { sender: Electron.WebContents; senderFrame?: Electron.
 function serveBridge(): void {
   ipcMain.handle('bitchord-bridge:call', async (event, message: unknown) => {
     if (!isBridgeRequest(message)) return null;
-    if (!fromPage(event)) return errorResponse(message.id, 'forbidden', 'Only the BitChord page may use the bridge.');
+    if (!fromPage(event)) return errorResponse(message.id, 'forbidden', 'Only the Chordly page may use the bridge.');
     return (isAddonRequest(message) ? handleAddonRequest(message) : handleBridge(message)).catch((error: unknown) => errorResponse(message.id, 'internal', String(error)));
   });
 

@@ -1,6 +1,8 @@
-# BitChord Desktop
+# Chordly Desktop
 
 The web player (`app`) as an app for Windows, macOS and Linux, built with Electron. It needs no browser extension: the main process does the extension's work itself.
+
+This document preserves internal identifiers that are scheduled for later migration tickets (schemes, storage files, environment variables and IPC names). Product names, paths, artifacts and project links use Chordly.
 
 ## How it works
 
@@ -88,11 +90,11 @@ Every release, and every *Run workflow*, gets `SHA256SUMS` and a GitHub build pr
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify BitChord-1.11.0-win-x64.exe -R TeamBitChord/BitChord-PC
+gh attestation verify Chordly-1.9.8-win-x64.exe -R Callmerev95/Chordly-Desktop
 ```
 
 ### Running an unsigned build
 
 - **Windows**: SmartScreen warns on first run. Choose *More info*, then *Run anyway*. A signed installer still warns until it has built up download reputation.
-- **macOS**: Gatekeeper blocks the first launch. Right-click the app, choose *Open*, or run `xattr -cr /Applications/BitChord.app`.
+- **macOS**: Gatekeeper blocks the first launch. Right-click the app, choose *Open*, or run `xattr -cr /Applications/Chordly.app`.
 - **Linux**: Linux has no OS signing. On distributions that restrict unprivileged user namespaces (Ubuntu 24.04 and later), the AppImage may refuse to start. In that case, use the .deb, or start the AppImage with `--no-sandbox`.

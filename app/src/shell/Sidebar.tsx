@@ -258,7 +258,7 @@ export function Sidebar() {
             to="/home"
             state={{ restoreScroll: true }}
             className="inline-flex items-center gap-2 rounded-[6px]"
-            aria-label="BitChord, Home"
+            aria-label="Chordly, Home"
             onClick={(e) => {
               if (location.pathname === '/home') {
                 e.preventDefault();
@@ -269,7 +269,7 @@ export function Sidebar() {
           >
             {/* White on dark, as Apple's own wordmark; tints to the artist's colour on artist pages while leaving the text primary. */}
             <LogoMark size={22} className="transition-colors duration-200 [color:var(--artist-icon,var(--systemPrimary))]" />
-            <span className="type-[700_19px/24px] tracking-[-0.01em]">BitChord</span>
+            <span className="type-[700_19px/24px] tracking-[-0.01em]">Chordly</span>
           </PrefetchLink>
         </div>
         <div className="relative z-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-1 [mask-image:linear-gradient(180deg,transparent_0%,#000_10px,#000_calc(100%-12px),transparent_100%)] [scrollbar-width:none]">
@@ -291,7 +291,7 @@ export function Sidebar() {
               <span className={icon}>
                 <MdOutlineExtension size={18} />
               </span>
-              <span className={navLabel}>BitChord Extension</span>
+              <span className={navLabel}>Chordly Extension</span>
               {update.state === 'available' && (
                 <span className="ml-auto rounded-[10px] bg-key px-[7px] py-0.5 type-subhead-emphasized text-white" title={`Version ${update.latest.version} is available`}>
                   Update
@@ -311,7 +311,7 @@ export function Sidebar() {
                     ? 'Downloading Update…'
                     : 'Software Update'}
               </span>
-              <span className="ml-auto rounded-[10px] bg-key px-[7px] py-0.5 type-subhead-emphasized text-white" title={`BitChord ${softwareUpdate.available.version} is available`}>
+              <span className="ml-auto rounded-[10px] bg-key px-[7px] py-0.5 type-subhead-emphasized text-white" title={`Chordly ${softwareUpdate.available.version} is available`}>
                 {softwareUpdate.available.version}
               </span>
             </button>
@@ -322,12 +322,12 @@ export function Sidebar() {
               <div className="min-w-0 flex-1">
                 <AccountButton />
               </div>
-            ) : (
+            ) : config.androidAppUrl ? (
               <a className="inline-flex items-center gap-1 ps-1 type-callout text-primary hover:underline" href={config.androidAppUrl} target="_blank" rel="noreferrer">
                 <span>Get the Android app</span>
                 <ArrowUpRight size={14} strokeWidth={2} className="transition-colors duration-200 [color:var(--artist-icon,currentColor)]" />
               </a>
-            )}
+            ) : null}
             <PrefetchNavLink
               to="/settings"
               className="grid size-7 flex-none place-items-center rounded-nav text-secondary hover:bg-quinary hover:text-primary aria-[current=page]:bg-quinary aria-[current=page]:text-primary"

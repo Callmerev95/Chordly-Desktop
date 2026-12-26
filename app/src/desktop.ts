@@ -405,7 +405,7 @@ if (desktop?.deviceHeading) {
   void warmDesktopLogHeading(desktop);
 }
 
-/** Returns `[BITCHORD DESKTOP ...]` for copied logs on desktop, or null in plain web browsers. */
+/** Returns `[CHORDLY DESKTOP ...]` for copied logs on desktop, or null in plain web browsers. */
 export function getDesktopLogHeading(api: DesktopApi | null = desktop): string | null {
   if (!api) return null;
   if (cachedDeviceHeading?.api === api) return cachedDeviceHeading.heading;
@@ -417,7 +417,7 @@ export function getDesktopLogHeading(api: DesktopApi | null = desktop): string |
         : api.platform === 'linux'
           ? 'Linux'
           : api.platform;
-  return `[BITCHORD DESKTOP ${os}]`;
+  return `[CHORDLY DESKTOP ${os}]`;
 }
 
 /** Resets cached heading; intended for unit tests. */

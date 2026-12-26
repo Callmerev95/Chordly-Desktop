@@ -11,8 +11,6 @@ import {
   type YtAuthState,
 } from '@chordly/shared/bridge';
 
-declare const __SITE_ORIGINS__: string[];
-
 /** The popup asks the background, like the page does, so both see one state. */
 async function call<M extends BridgeMethod>(method: M, params: ParamsOf<M>): Promise<ResultOf<M>> {
   const response = (await browser.runtime.sendMessage({
@@ -77,7 +75,7 @@ function youtubeRow(state: YtAuthState | null, refresh: (state: YtAuthState) => 
     }
     who.append(el('span', 'title', state.active.name), el('span', 'detail', state.active.handle ?? 'YouTube Music'));
     action = el('button', 'action', 'Disconnect');
-    action.title = 'Stop using this account in BitChord. You stay signed in to YouTube.';
+    action.title = 'Stop using this account in Chordly. You stay signed in to YouTube.';
     action.onclick = () => void call('yt.setConnected', { connected: false }).then(refresh);
   }
   row.append(avatar, who, action);
@@ -127,7 +125,7 @@ function spotifyRow(state: SpotifyAuthState | null): HTMLLIElement {
     action = button(
       'Disconnect',
       () => void call('spotify.setConnected', { connected: false }).then(setSpotify),
-      'Stop using this account in BitChord. You stay signed in to Spotify.',
+      'Stop using this account in Chordly. You stay signed in to Spotify.',
     );
   }
   row.append(avatarOf(state.user?.avatarUrl), who, action);
@@ -193,7 +191,7 @@ function setDiscord(state: DiscordState): void {
 
 document.getElementById('version')!.textContent = `v${browser.runtime.getManifest().version}`;
 const site = document.getElementById('site') as HTMLAnchorElement;
-site.href = __SITE_ORIGINS__[0] ?? '#';
+site.href = 'https://github.com/Callmerev95/Chordly-Desktop';
 
 render();
 call('yt.authState', {})

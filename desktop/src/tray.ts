@@ -280,7 +280,7 @@ export function buildTrayMenuTemplate(
     },
     { label: state.muted ? 'Unmute' : 'Mute', type: 'checkbox', checked: state.muted, click: () => callbacks.onAction('toggleMute') },
     { type: 'separator' },
-    { label: 'Open BitChord', click: callbacks.onShow },
+    { label: 'Open Chordly', click: callbacks.onShow },
   );
 
   if (callbacks.windowVisible) {
@@ -289,7 +289,7 @@ export function buildTrayMenuTemplate(
 
   items.push(
     { type: 'separator' },
-    { label: 'Quit BitChord', click: callbacks.onQuit },
+    { label: 'Quit Chordly', click: callbacks.onQuit },
   );
 
   return items;
@@ -340,7 +340,7 @@ export function resolveTrayRpc(raw: unknown): void {
 function callMainTrayRpc(payload: { type: 'getPlaylists' } | { type: 'addToPlaylist'; playlistId: string }): Promise<unknown> {
   const win = trayWindowGetter?.();
   if (!win || win.isDestroyed()) {
-    return Promise.resolve({ ok: false, playlists: [], error: 'BitChord window is not ready' });
+    return Promise.resolve({ ok: false, playlists: [], error: 'Chordly window is not ready' });
   }
   const id = nextRpcId++;
   return new Promise((resolve) => {
@@ -599,8 +599,8 @@ export function closeToTray(window: BrowserWindow, event: Electron.Event): void 
     if (seen || process.platform !== 'win32' || !tray) return;
     tray.displayBalloon({
       iconType: 'info',
-      title: 'BitChord is still running',
-      content: 'Music keeps playing. Click the tray icon to bring BitChord back, or right-click it to quit.',
+      title: 'Chordly is still running',
+      content: 'Music keeps playing. Click the tray icon to bring Chordly back, or right-click it to quit.',
     });
     await settingsStore().set({ trayHintShown: true });
   })();

@@ -159,7 +159,7 @@ export function listenBrainzBody(
   } else {
     additional.position_ms = Math.max(0, Math.round(timing.positionMs ?? 0));
   }
-  additional.submission_client = 'BitChord';
+  additional.submission_client = 'Chordly';
   const metadata: Record<string, unknown> = { artist_name: track.artist, track_name: track.track };
   if (track.album) metadata.release_name = track.album;
   metadata.additional_info = additional;

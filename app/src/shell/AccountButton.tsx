@@ -165,7 +165,7 @@ export function AccountButton() {
               connect.mutate(false);
             }}
           >
-            Disconnect from BitChord
+            Disconnect from Chordly
           </MenuItem>
         </Menu>
       )}
