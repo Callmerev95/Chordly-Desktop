@@ -37,7 +37,7 @@ jobs:
             os: windows-latest
             target: --win
           - name: macOS
-            os: macos-latest
+            os: macos-26-intel
             target: --mac
           - name: Linux
             os: ubuntu-latest
