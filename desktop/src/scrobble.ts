@@ -54,7 +54,7 @@ declare const __LASTFM_SECRET__: string;
 const lastfmKey = () => (process.env.BITCHORD_LASTFM_API_KEY || (typeof __LASTFM_API_KEY__ === 'string' ? __LASTFM_API_KEY__ : '')).trim();
 const lastfmSecret = () => (process.env.BITCHORD_LASTFM_SECRET || (typeof __LASTFM_SECRET__ === 'string' ? __LASTFM_SECRET__ : '')).trim();
 
-const USER_AGENT = `BitChord/${app.getVersion()} (https://github.com/TeamBitChord/BitChord-PC)`;
+const USER_AGENT = `BitChord/${app.getVersion()} (https://github.com/Callmerev95/Chordly-Desktop)`;
 const REQUEST_TIMEOUT_MS = 20_000;
 const SIGN_IN_POLL_MS = 2_500;
 const SIGN_IN_TIMEOUT_MS = 10 * 60_000;

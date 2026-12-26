@@ -357,7 +357,7 @@ export interface ScrobbleSettingsChange {
   rules?: Partial<ScrobbleRules>;
 }
 
-/** A release of TeamBitChord/BitChord-PC newer than this app (desktop/src/updateRelease.ts). */
+/** A release of Callmerev95/Chordly-Desktop newer than this app (desktop/src/updateRelease.ts). */
 export interface AvailableUpdate {
   version: string;
   releaseUrl: string;

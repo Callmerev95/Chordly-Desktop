@@ -8,7 +8,7 @@ import { Readable } from 'node:stream';
 
 /**
  * Automix's two ONNX models (Beat This! and the open-unmix vocal mask, which Karaoke's cut
- * also runs on), fetched once from the BitChord (Android) release instead of riding in every
+ * also runs on), fetched once from Chordly-Desktop releases instead of riding in every
  * installer, as the phone's AutomixModels.kt does.
  *
  * They are 32 MB between them and most installs never turn either feature on. Each is
@@ -32,14 +32,9 @@ export const MODELS: ModelFile[] = [
   { file: 'vocals_umxhq_int8.onnx', bytes: 9_054_206, sha256: 'a2be987b55a29bc149d3a6ae99b08175d81f85ee292a8ea21f96c3a473bc94cb' },
 ];
 
-/**
- * The phone's releases attach each model as `model_<file>`. The repo is moving to the
- * TeamBitChord organization, so both are asked, the new one first (as the phone's update
- * checker does); the hash check makes either as good as the other.
- */
+/** Chordly-Desktop releases attach each model as `model_<file>`. */
 const SOURCES = [
-  'https://github.com/TeamBitChord/BitChord/releases/latest/download/model_',
-  'https://github.com/kushagrasinghx/BitChord/releases/latest/download/model_',
+  'https://github.com/Callmerev95/Chordly-Desktop/releases/latest/download/model_',
 ];
 
 const PROGRESS_INTERVAL_MS = 250;

@@ -449,7 +449,7 @@ app.whenReady().then(async () => {
   await serveDesktopSettings();
   // BitChord Connect: phones running BitChord on this network (connect/manager.ts).
   serveConnect(() => mainWindow, fromPage);
-  // Software updates from TeamBitChord/BitChord-PC's releases (updates.ts).
+  // Software updates from Callmerev95/Chordly-Desktop's releases (updates.ts).
   serveUpdates(() => mainWindow, fromPage);
   // Automix's and Karaoke's models, from the BitChord (Android) release on first use (models.ts).
   serveModels(() => mainWindow, fromPage);
