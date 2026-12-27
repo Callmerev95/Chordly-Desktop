@@ -16,7 +16,7 @@ import { FileStorage } from './storage';
 import { configSet } from './configStore';
 
 /**
- * Closing the window can keep BitChord running in the system tray (the menu
+ * Closing the window can keep Chordly running in the system tray (the menu
  * bar on macOS), still playing; the tray icon brings it back or quits. On by
  * default; the site's Settings page turns it off (app/src/desktop.ts).
  */
@@ -507,8 +507,8 @@ function buildTray(getWindow: () => BrowserWindow | null, create: () => void): T
   refreshTrayMenu();
   ensureTrayPopup();
 
-  // Left click restores BitChord on Windows/Linux (or toggles the glass menu on macOS);
-  // right click always opens the custom BitChord glass tray menu.
+  // Left click restores Chordly on Windows/Linux (or toggles the glass menu on macOS);
+  // right click always opens the custom Chordly glass tray menu.
   icon.on('click', () => {
     if (process.platform === 'darwin') {
       toggleTrayPopup();

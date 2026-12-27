@@ -9,7 +9,7 @@ import { Toggle } from './IntegrationSettings';
 import { settingsUi } from './settingsStyles';
 
 /**
- * Settings → Connect to Phone: the desktop half of BitChord Connect. Whether
+ * Settings → Connect to Phone: the desktop half of Chordly Connect. Whether
  * phones on this network can be played on, what this computer is called on
  * them, the phones paired with it, and each one's addons, to add here.
  */

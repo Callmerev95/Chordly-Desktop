@@ -31,7 +31,7 @@ afterEach(() => {
 });
 
 describe('desktop downloads storage', () => {
-  it('uses songs and lyrics subfolders under BitChord', () => {
+  it('uses songs and lyrics subfolders under the deferred music folder', () => {
     expect(APP_SUBFOLDERS).toContain('songs');
     expect(APP_SUBFOLDERS).toContain('lyrics');
     expect(APP_SUBFOLDERS).not.toContain('downloads');
@@ -91,7 +91,7 @@ describe('desktop downloads storage', () => {
       text.copy(item, 4);
       return item;
     });
-    const vendor = Buffer.from('BitChord', 'utf8');
+    const vendor = Buffer.from('Chordly', 'utf8');
     const vcHead = Buffer.alloc(8 + vendor.byteLength);
     vcHead.writeUInt32LE(vendor.byteLength, 0);
     vendor.copy(vcHead, 4);

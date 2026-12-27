@@ -38,6 +38,60 @@ describe('desktop packaging', () => {
     expect(desktop).not.toContain('gh release edit');
   });
 
+  it('keeps the release workflow fail-closed and least-privilege', () => {
+    const checks = read('.github/workflows/checks.yml');
+    const desktop = read('.github/workflows/desktop.yml');
+
+    expect(checks).toContain('permissions:\n  contents: read');
+    expect(desktop).toContain('permissions:\n  contents: read');
+    expect(desktop).toContain('Check the release settings');
+    expect(desktop).toContain('exit $missing');
+    expect(desktop).toContain('secrets.VITE_PARTY_SERVER_URL || vars.VITE_PARTY_SERVER_URL');
+    expect(desktop).toContain('secrets.BITCHORD_ADDON_AUTH_URL');
+    expect(desktop).toContain('secrets.LASTFM_API_KEY');
+    expect(desktop).toContain('secrets.LASTFM_SECRET');
+    expect(desktop).toContain("if: github.event_name == 'release'");
+    expect(desktop).toContain('--publish never');
+    expect(desktop).not.toContain('pull_request_target');
+    expect(desktop.match(/contents: write/g)).toHaveLength(1);
+    expect(desktop).toContain('name: Attach release assets');
+  });
+
+  it('pins Chordly endpoints, package identity and shipped runtime branding', () => {
+    const pkg = JSON.parse(read('desktop/package.json')) as { name: string; version: string; productName: string };
+    expect(pkg.name).toBe('@chordly/desktop');
+    expect(pkg.version).toBe('1.9.8');
+    expect(pkg.productName).toBe('Chordly');
+
+    const update = read('desktop/src/updateRelease.ts');
+    expect(update).toContain("export const UPDATE_REPO = 'Callmerev95/Chordly-Desktop'");
+    expect(read('desktop/src/models.ts')).toContain(
+      'https://github.com/Callmerev95/Chordly-Desktop/releases/latest/download/',
+    );
+    expect(read('app/src/party/invite.ts')).toContain(
+      "export const INVITE_ORIGIN = 'https://chordly-party.thevibehosting.com'",
+    );
+    expect(read('extension/site.config.ts')).toContain(
+      "export const PRODUCTION_ORIGIN = 'https://web-player.chordly.my.id'",
+    );
+    expect(read('app/src/styles/global.css')).toContain("font-family: 'Chordly SF Pro Display'");
+    expect(read('app/src/shell/LyricsPanel.tsx')).toContain("'Chordly SF Pro Display'");
+
+    const shipped = [
+      'app/src/config.ts',
+      'app/src/party/invite.ts',
+      'desktop/src/models.ts',
+      'desktop/src/updateRelease.ts',
+      'extension/site.config.ts',
+      '.github/workflows/checks.yml',
+      '.github/workflows/desktop.yml',
+    ]
+      .map(read)
+      .join('\n');
+    expect(shipped).not.toContain('https://github.com/bitchord');
+    expect(shipped).not.toMatch(/bitchord\.in|bitchord-8bw\.pages\.dev|bitchord\.kushagrasingh\.in/);
+  });
+
   it('matches the checked-in model files to the release manifest', () => {
     expect(MODELS.map((model) => modelAssetName(model.file))).toEqual([
       'model_beat_this_final0_q8.onnx',

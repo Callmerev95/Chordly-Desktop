@@ -1,4 +1,4 @@
-// BitChord: where a song's sound really starts and ends, so a mix never
+// Chordly: where a song's sound really starts and ends, so a mix never
 // blends in a stretch of silence (a lead-in, or dead air after the last note).
 
 const WINDOW_SEC = 0.05;

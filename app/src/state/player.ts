@@ -832,7 +832,7 @@ export function syncPartyMixing(): void {
 }
 const intent = () => partyHooks?.onIntent();
 
-// ---- BitChord Connect (connect/session.ts) ---------------------------------------------
+// ---- Chordly Connect (connect/session.ts) ----------------------------------------------
 //
 // While a phone is the one playing and this computer its remote, a song picked
 // here plays there: [remoteHooks] takes it before the local player does.
@@ -2611,7 +2611,7 @@ export const partyPlayer = {
   },
 };
 
-// ---- BitChord Connect's door: a phone handing its music to this computer ----------------
+// ---- Chordly Connect's door: a phone handing its music to this computer ----------------
 
 export const connectPlayer = {
   /** Plays [tracks] from [index] at [startSec]; starts it only when [play]. */

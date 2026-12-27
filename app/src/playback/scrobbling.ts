@@ -21,7 +21,7 @@ import { trackLog } from './trackLog';
  *
  * Each play counts once
  * per service; playing the song again is a new play. When this window is
- * only a remote for a phone (BitChord Connect), the phone scrobbles itself.
+ * only a remote for a phone (Chordly Connect), the phone scrobbles itself.
  */
 
 export const scrobblingAvailable = !!desktop?.scrobbling;

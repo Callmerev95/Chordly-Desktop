@@ -1,4 +1,4 @@
-// BitChord: reading the open-unmix vocal curves (TrackAnalysis.vocals).
+// Chordly: reading the open-unmix vocal curves (TrackAnalysis.vocals).
 
 import type { VocalWindow } from './types';
 

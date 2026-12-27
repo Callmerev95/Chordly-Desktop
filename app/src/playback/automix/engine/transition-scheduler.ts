@@ -1,7 +1,7 @@
 // Adapted from AutoMix's transition scheduler (https://github.com/heydavidf/automix),
 // Copyright (C) 2026 David Finnegan. AGPL-3.0-only: see ../LICENSE and ../NOTICE.md.
 //
-// BitChord: the mix is planned by planner.ts (which style, where, how long)
+// Chordly: the mix is planned by planner.ts (which style, where, how long)
 // and played by the style interpreter (styles.ts). This file puts a plan on
 // the Web Audio clock: the incoming deck's start and rate, the outgoing
 // deck's stop, the style's automation, the cleanup and the rate glide back.

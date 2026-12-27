@@ -62,7 +62,7 @@ export function AppShell() {
   useEffect(() => startLivePresence(), []);
   // Desktop app: mirror settings into the user's Music folder config file.
   useEffect(() => startConfigSync(), []);
-  // Desktop app: BitChord Connect, phones running BitChord on this network.
+  // Desktop app: Chordly Connect, phones running Chordly on this network.
   useEffect(() => startConnect(), []);
   // Desktop app: persist & restore last played track + timestamp (local or YouTube account).
   useDesktopPlaybackSync(navigate);

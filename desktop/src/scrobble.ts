@@ -157,7 +157,7 @@ function writeStore(): void {
     writeFileSync(`${file}.tmp`, JSON.stringify(stored));
     renameSync(`${file}.tmp`, file);
   } catch (error) {
-    console.error('BitChord: failed saving scrobbling settings', error);
+    console.error('Chordly: failed saving scrobbling settings', error);
   }
 }
 
@@ -223,7 +223,7 @@ export interface ScrobbleSnapshot {
     scrobble: boolean;
     nowPlaying: boolean;
     primaryArtistOnly: boolean;
-    /** Waiting for the person to approve BitChord on last.fm. */
+    /** Waiting for the person to approve Chordly on last.fm. */
     signingIn: boolean;
     error: string | null;
   };
@@ -611,7 +611,7 @@ function flush(): Promise<void> {
         // One service down shouldn't hold the others; a rate limit holds the rest of its own queue too.
         if (result.retryAfterMs) for (const other of store.outbox) if (other.service === item.service) other.nextAttemptAt = Math.max(other.nextAttemptAt, item.nextAttemptAt);
       } else {
-        if (result.kind === 'permanent') console.warn(`BitChord: dropped a ${item.service} scrobble (${result.reason})`);
+        if (result.kind === 'permanent') console.warn(`Chordly: dropped a ${item.service} scrobble (${result.reason})`);
         store.outbox = store.outbox.filter((other) => other !== item);
       }
       writeStore();

@@ -10,7 +10,7 @@ import { queryClient } from '@/lib/queryClient';
  * with the extension; this is just the app's window behaviour.
  */
 export interface DesktopSettings {
-  /** Closing the window keeps BitChord running in the system tray (the menu bar on macOS). */
+  /** Closing the window keeps Chordly running in the system tray (the menu bar on macOS). */
   closeToTray: boolean;
   /** Experimental Windows WASAPI Exclusive direct pass-through for external DACs / speakers. */
   bitPerfectAudio?: boolean;
@@ -270,7 +270,7 @@ interface DesktopApi {
   scrobbling?: {
     snapshot(): Promise<ScrobbleSnapshot | null>;
     set(change: ScrobbleSettingsChange): Promise<ScrobbleSnapshot | null>;
-    /** Opens last.fm in the browser to approve BitChord; the snapshot follows the sign-in. */
+    /** Opens last.fm in the browser to approve Chordly; the snapshot follows the sign-in. */
     connectLastfm(): Promise<ScrobbleSnapshot | null>;
     cancelLastfm(): Promise<ScrobbleSnapshot | null>;
     connectListenBrainz(token: string): Promise<{ ok: boolean; error?: string }>;
@@ -292,7 +292,7 @@ interface DesktopApi {
     notes?(): Promise<{ version: string; notes: string | null; releaseUrl: string | null } | null>;
     onChange(callback: (snapshot: UpdateSnapshot) => void): () => void;
   };
-  /** BitChord Connect: phones running BitChord on this network (desktop/src/connect). */
+  /** Chordly Connect: phones running Chordly on this network (desktop/src/connect). */
   connect?: {
     snapshot(): Promise<ConnectSnapshot | null>;
     set(change: { enabled?: boolean; name?: string | null; form?: 'laptop' | 'desktop' }): Promise<ConnectSnapshot | null>;

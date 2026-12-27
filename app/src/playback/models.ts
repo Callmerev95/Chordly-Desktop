@@ -1,6 +1,6 @@
 /**
  * Automix's and Karaoke's ONNX models, as the phone keeps them (AutomixModels.kt): on desktop
- * they are not in the installer but fetched from the BitChord release the first time a
+ * they are not in the installer but fetched from the Chordly release the first time a
  * feature asks for them, or from Settings (desktop/src/models.ts). In a browser they are the
  * site's own files, always there. The workers that run them are told where to read them from
  * (modelBase), since only the page can see the desktop.

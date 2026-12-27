@@ -1,4 +1,4 @@
-// BitChord: the transition styles, as data. Each style is a set of lanes
+// Chordly: the transition styles, as data. Each style is a set of lanes
 // (gain, EQ bands, filter cutoffs, echo send) for the outgoing and the
 // incoming deck, each lane a few keyframes over the blend's 0..1 progress.
 // One interpreter (renderStyle) plays any of them on a pair of decks, so a

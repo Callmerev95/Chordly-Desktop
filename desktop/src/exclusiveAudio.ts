@@ -148,7 +148,7 @@ function loadNativeAddon(): NativeWasapiModule | null {
     nativeCache = req(target) as NativeWasapiModule;
     return nativeCache;
   } catch (error) {
-    console.warn(`BitChord: failed to load native audio addon at ${target}:`, error);
+    console.warn(`Chordly: failed to load native audio addon at ${target}:`, error);
     nativeCache = null;
     return null;
   }
@@ -200,7 +200,7 @@ export function listExclusiveDevices(): ExclusiveOutputDevice[] {
   try {
     return mod.listDevices();
   } catch (error) {
-    console.warn('BitChord: listExclusiveDevices failed:', error);
+    console.warn('Chordly: listExclusiveDevices failed:', error);
     return [];
   }
 }

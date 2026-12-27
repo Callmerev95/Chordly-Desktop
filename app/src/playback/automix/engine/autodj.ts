@@ -1,7 +1,7 @@
 // Adapted from AutoMix's src/lib/engine/autodj.ts (https://github.com/heydavidf/automix),
 // Copyright (C) 2026 David Finnegan. AGPL-3.0-only: see ../LICENSE and ../NOTICE.md.
 //
-// BitChord: AutoMix picks every next track from a local library. Here the
+// Chordly: AutoMix picks every next track from a local library. Here the
 // queue decides what comes next, as on the phone, and only the playing and
 // the next song are analysed, so AutoMix's selector isn't used. Tracks
 // are analyzed from YouTube on the way (analysis/analyzer.ts); the planner
@@ -276,7 +276,7 @@ export class AutoDJ {
       // and the playing track ahead of it, if it's still waiting: its mix-out comes first
       analyzer.request(playing.videoId, tags(playing), true);
 
-      // BitChord, as the phone: only with both songs analysed is there a mix
+      // Chordly, as the phone: only with both songs analysed is there a mix
       // to plan. Until then nothing is drawn on the seek bar, and if they
       // aren't ready in time the song plays to its end and crossfades there
       // (a stub has no grid and no outro, so AutoMix's fallback lands at the

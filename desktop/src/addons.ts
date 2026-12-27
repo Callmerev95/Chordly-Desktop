@@ -190,10 +190,10 @@ async function currentSession(rejectedToken: string | null): Promise<Session> {
         fresh = await attest();
       } catch (error) {
         if (error instanceof AttestRefused) {
-          console.warn(`BitChord: addon auth: ${error.message}`);
+          console.warn(`Chordly: addon auth: ${error.message}`);
           refusal = { message: error.message, untilMs: Date.now() + error.backoffMs, transient: false };
         } else {
-          console.warn('BitChord: addon auth: the verification service didn’t answer', error);
+          console.warn('Chordly: addon auth: the verification service didn’t answer', error);
           refusal = {
             message: 'Couldn’t reach Chordly’s addon verification service',
             untilMs: Date.now() + TRANSIENT_BACKOFF_MS,
@@ -273,7 +273,7 @@ async function attest(): Promise<Session> {
       version: app.getVersion(),
     }),
   })) as { token: string; expiresAt: number };
-  console.info(`BitChord: addon auth: verified until ${new Date(answer.expiresAt).toISOString()}`);
+  console.info(`Chordly: addon auth: verified until ${new Date(answer.expiresAt).toISOString()}`);
   return { token: answer.token, expiresAtMs: answer.expiresAt, key: privateKey, tokenHash: b64url(sha256(answer.token)) };
 }
 
@@ -579,7 +579,7 @@ export function createAddonMediaHandler(pageOrigin: string): (request: Request) 
     } catch (error) {
       signal?.removeEventListener('abort', onPreAbort);
       if (abort.signal.aborted || signal?.aborted) return new Response(null, { status: 499, headers: cors });
-      console.warn(`BitChord: addon media fetch failed for ${source.host}`, error);
+      console.warn(`Chordly: addon media fetch failed for ${source.host}`, error);
       return new Response(null, { status: 502, headers: cors });
     }
   };

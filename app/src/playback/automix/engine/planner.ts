@@ -1,4 +1,4 @@
-// BitChord: plans the mix between two songs from their analysis (Beat This!
+// Chordly: plans the mix between two songs from their analysis (Beat This!
 // and essentia grids, the open-unmix vocal mask, energy, key, audible
 // bounds). It reads the pair (PairFacts), lets the strategy selector pick a
 // style, and times it: where the outgoing song leaves, where the incoming one

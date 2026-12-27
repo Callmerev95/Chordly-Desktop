@@ -43,7 +43,7 @@ import { serveScrobbling } from './scrobble';
 
 
 /**
- * BitChord's desktop app: the web player (app's build) in a window, with
+ * Chordly Desktop: the web player (app's build) in a window, with
  * the companion extension's work done here instead of in a browser
  * extension. The page finds it as it finds the Firefox extension, through
  * window messages (preload.ts relays them over IPC), so the site's code is
@@ -160,7 +160,7 @@ function originOf(url: string | undefined): string | null {
   }
 }
 
-/** BitChord's Listen Together and presence API, on whichever server the user picked. */
+/** Chordly's Listen Together and presence API, on whichever server the user picked. */
 const PARTY_PATH = /^\/(api\/(time|parties|presence|stats\/live)|ws\/parties)(\/|$)/;
 
 function isPartyRequest(request: RequestContext): boolean {
@@ -300,10 +300,10 @@ function serveBridge(): void {
       // The extension's connect page asks for discord.com and then reads the
       // session; a desktop app has nothing to ask, so it goes straight on.
       if (path.startsWith('/discord.html')) {
-        discord.connectFromTab(() => {}).catch((error: unknown) => console.warn('BitChord: connecting Discord failed', error));
+        discord.connectFromTab(() => {}).catch((error: unknown) => console.warn('Chordly: connecting Discord failed', error));
         return;
       }
-      console.warn(`BitChord: no desktop page for ${EXTENSION_ORIGIN}${path}`);
+      console.warn(`Chordly: no desktop page for ${EXTENSION_ORIGIN}${path}`);
     },
   });
 }
@@ -323,7 +323,7 @@ function createMainWindow(): void {
     frame: false,
     titleBarStyle: 'hidden',
     // macOS keeps its own window buttons with the title bar hidden; they sit
-    // at the top of the sidebar, above the BitChord logo, which the sidebar
+    // at the top of the sidebar, above the Chordly logo, which the sidebar
     // leaves room for (app/src/shell/Sidebar.tsx, MAC_TRAFFIC_LIGHTS).
     ...(process.platform === 'darwin' && { trafficLightPosition: { x: 18, y: 18 } }),
     icon: join(__dirname, '..', 'build', 'icon.png'),
@@ -390,7 +390,7 @@ function createMainWindow(): void {
   if (DEV) mainWindow.webContents.openDevTools({ mode: 'detach' });
 }
 
-/** Brings the window back: from the tray, the dock, or launching BitChord again. */
+/** Brings the window back: from the tray, the dock, or launching Chordly again. */
 function showMainWindow(): void {
   if (!mainWindow) return createMainWindow();
   if (mainWindow.isMinimized()) mainWindow.restore();
@@ -437,7 +437,7 @@ app.whenReady().then(async () => {
   try {
     ensureAppFolders();
   } catch (error) {
-    console.error('BitChord: failed creating app folders', error);
+    console.error('Chordly: failed creating app folders', error);
   }
   serveRenderer();
   serveAddonMedia(PAGE_ORIGIN);
@@ -448,11 +448,11 @@ app.whenReady().then(async () => {
   installHeaderRules();
   serveBridge();
   await serveDesktopSettings();
-  // BitChord Connect: phones running BitChord on this network (connect/manager.ts).
+  // Chordly Connect: phones running Chordly on this network (connect/manager.ts).
   if (CONNECT_DESKTOP_ENABLED) serveConnect(() => mainWindow, fromPage);
   // Software updates from Callmerev95/Chordly-Desktop's releases (updates.ts).
   serveUpdates(() => mainWindow, fromPage);
-  // Automix's and Karaoke's models, from the BitChord (Android) release on first use (models.ts).
+  // Automix's and Karaoke's models, from the Chordly (Android) release on first use (models.ts).
   serveModels(() => mainWindow, fromPage);
   // Last.fm, ListenBrainz and Resonance scrobbling, with its queue on disk (scrobble.ts).
   serveScrobbling(() => mainWindow, fromPage);

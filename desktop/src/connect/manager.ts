@@ -18,7 +18,7 @@ import { browse, gateways, networkSignature, type Found } from './discovery';
 import { greet, HandshakeError, Link, type Own } from './link';
 
 /**
- * BitChord Connect on the desktop: keeps every paired phone on this network
+ * Chordly Connect on the desktop: keeps every paired phone on this network
  * connected, and tells the page what they are doing.
  *
  * A pairing is an identity and a key, never an address. The phone's address
@@ -310,7 +310,7 @@ export class ConnectManager {
         // A gateway is only a guess and misses on every scan; a phone that
         // answered mDNS (or where one was before) failing to connect is the
         // thing worth seeing, and it used to vanish without a trace.
-        console.warn(`BitChord: Connect could not reach ${candidate.host}:${candidate.port} (${candidate.via}):`, error);
+        console.warn(`Chordly: Connect could not reach ${candidate.host}:${candidate.port} (${candidate.via}):`, error);
       }
     } finally {
       this.dialling.delete(key);
