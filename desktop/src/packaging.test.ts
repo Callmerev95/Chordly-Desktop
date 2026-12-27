@@ -50,6 +50,10 @@ describe('desktop packaging', () => {
     expect(desktop).toContain('secrets.BITCHORD_ADDON_AUTH_URL');
     expect(desktop).toContain('secrets.LASTFM_API_KEY');
     expect(desktop).toContain('secrets.LASTFM_SECRET');
+    const releaseCheck = desktop.match(/- name: Check the release settings[\s\S]*?exit \$missing/)?.[0] ?? '';
+    expect(releaseCheck).toContain('if [ -z "$PARTY" ]');
+    expect(releaseCheck).toContain('if [ -z "$AUTH" ]');
+    expect(releaseCheck).not.toMatch(/if \[ -z "\$LASTFM_KEY" \].*missing=1/);
     expect(desktop).toContain("if: github.event_name == 'release'");
     expect(desktop).toContain('--publish never');
     expect(desktop).not.toContain('pull_request_target');

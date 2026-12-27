@@ -76,11 +76,13 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # A release ships Listen Together, addon auth and Last.fm scrobbling, so
-      # it needs the real values: the repository secrets VITE_PARTY_SERVER_URL,
-      # BITCHORD_ADDON_AUTH_URL, LASTFM_API_KEY and LASTFM_SECRET, the values
-      # app/.env.local holds locally. Other builds use the public Chordly party
-      # endpoint and leave secret-backed integrations off.
+      # A release ships Listen Together and addon auth, so it needs the real
+      # values: the repository secret or variable VITE_PARTY_SERVER_URL and
+      # repository secret BITCHORD_ADDON_AUTH_URL, the values app/.env.local
+      # holds locally. Last.fm scrobbling is optional: LASTFM_API_KEY and
+      # LASTFM_SECRET enable it when set, otherwise that integration stays off.
+      # Other builds use the public Chordly party endpoint and leave
+      # secret-backed integrations off.
       - name: Check the release settings
         if: github.event_name == 'release'
         env:
@@ -92,7 +94,7 @@ jobs:
           missing=0
           if [ -z "$PARTY" ]; then echo "::error::Set the repository secret VITE_PARTY_SERVER_URL before releasing the desktop app."; missing=1; fi
           if [ -z "$AUTH" ]; then echo "::error::Set the repository secret BITCHORD_ADDON_AUTH_URL before releasing the desktop app."; missing=1; fi
-          if [ -z "$LASTFM_KEY" ] || [ -z "$LASTFM_SECRET" ]; then echo "::error::Set the repository secrets LASTFM_API_KEY and LASTFM_SECRET before releasing the desktop app."; missing=1; fi
+          if [ -z "$LASTFM_KEY" ] || [ -z "$LASTFM_SECRET" ]; then echo "::notice::LASTFM_API_KEY and LASTFM_SECRET are not set; Last.fm won't be offered in this release build."; fi
           exit $missing
 
       - name: Version from the release tag
